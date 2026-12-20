@@ -95,44 +95,90 @@
 
 
 
-                            #code and debug
-#Implementing stack using queue
-from collections import deque
-class StackUsingQueue:
+#                             #code and debug
+# #Implementing stack using queue
+# from collections import deque
+# class StackUsingQueue:
+#     def __init__(self):
+#         self.queue = deque()
+
+#     def push(self,item):
+#         self.queue.append(item)
+#         for _ in range(len(self.queue)-1):
+#             self.queue.append(self.queue.popleft())
+    
+#     def pop(self):
+#         if len(self.queue)==0:
+#             return "Stack is empty"
+#         return self.queue.popleft()
+
+#     def top(self):
+#         if len(self.queue)==0:
+#             return "Stack is empty"
+#         return self.queue[0]
+
+#     def is_empty(self):
+#         return len(self.queue)==0
+
+#     def size(self):
+#         return len(self.queue)
+    
+# stk=StackUsingQueue()
+# stk.push(100)
+# stk.push(200)
+# stk.push(300)
+# stk.push(400)
+
+# print(stk.top())
+# print(stk.pop())
+# print(stk.pop())
+# print(stk.top())
+# stk.push(5)
+# print(stk.top())
+# print(stk.pop())
+
+
+
+#Implementing stack using DLL.
+class StackUsingDLL:
     def __init__(self):
-        self.queue = deque()
+        self.stack=[]
+class Node:
+    def __init__(self,value=None):
+        self.data=value
+        self.next=None
+        self.prev=None
+class DoublyLL:
+    def __init__(self):
+        self.head=None
+    def insertAtEnd(self,value):
+        temp=Node(value)
+        if(self.head==None):
+            self.head=temp
+            return
+        t=self.head
+        while (t.next != None):
+            t=t.next
+        t.next=temp
+        temp.prev=t
 
-    def push(self,item):
-        self.queue.append(item)
-        for _ in range(len(self.queue)-1):
-            self.queue.append(self.queue.popleft())
-    
-    def pop(self):
-        if len(self.queue)==0:
-            return "Stack is empty"
-        return self.queue.popleft()
 
-    def top(self):
-        if len(self.queue)==0:
-            return "Stack is empty"
-        return self.queue[0]
+    def printDLL(self):
+        t1=self.head
+        while(t1.next != None):
+            print(t1.data,end=" <-->")
+            t1=t1.next
+        print(t1.data)
 
-    def is_empty(self):
-        return len(self.queue)==0
-
-    def size(self):
-        return len(self.queue)
-    
-stk=StackUsingQueue()
-stk.push(100)
-stk.push(200)
-stk.push(300)
-stk.push(400)
-
-print(stk.top())
-print(stk.pop())
-print(stk.pop())
-print(stk.top())
-stk.push(5)
-print(stk.top())
-print(stk.pop())
+# obj=DoublyLL()
+# obj.insertAtEnd(10)
+# obj.insertAtEnd(20)
+# obj.insertAtEnd(30)
+# obj.insertAtEnd(40)
+# # obj.insertAtBeg(5)
+# obj.printDLL()
+obj2=StackUsingDLL()
+obj2.push(10)
+obj2.push(20)
+# obj2.insertAtEnd(30)
+# obj.insertAtEnd(40)

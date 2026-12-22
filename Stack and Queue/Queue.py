@@ -87,58 +87,128 @@
 # print(q.rear())      # Should handle empty queue safely
 
 
-#Implementing Queue using 2 stack
-class StackQueue:
-    def __init__(self):
-        self.st1=[]
-        self.st2=[]
+# #Implementing Queue using 2 stack
+# class StackQueue:
+#     def __init__(self):
+#         self.st1=[]
+#         self.st2=[]
 
-    def push(self, x):
-        while self.st1:
-            self.st2.append(self.st1.pop())
-        self.st1.append(x)
-        while self.st2:
-            self.st1.append(self.st2.pop())
+#     def push(self, x):
+#         while self.st1:
+#             self.st2.append(self.st1.pop())
+#         self.st1.append(x)
+#         while self.st2:
+#             self.st1.append(self.st2.pop())
 
-    def pop(self):
-            if not self.st1:
-                print("Stack is empty")
-                return -1  #Representing empty stack
-            top_element=self.st1.pop()
-            return top_element
+#     def pop(self):
+#             if not self.st1:
+#                 print("Stack is empty")
+#                 return -1  #Representing empty stack
+#             top_element=self.st1.pop()
+#             return top_element
         
-    def top(self):
-            if not self.st1:
-                print("Stack is empty")
-                return -1
-            return self.st1[-1]
+#     def top(self):
+#             if not self.st1:
+#                 print("Stack is empty")
+#                 return -1
+#             return self.st1[-1]
+
+#     def is_empty(self):
+#             return not self.st1
+
+# q=StackQueue()
+# q.push(10)
+# q.push(20)
+# q.push(30)
+# print(q.top())
+# print(q.pop())
+# print(q.pop())
+# q.push(7)
+# print(q.pop())
+
+# q = StackQueue()
+
+# q.push(100)
+# q.push(200)
+# q.push(300)
+
+# print(q.pop())  # 300
+
+# q.push(400)
+# q.push(500)
+
+# print(q.top())  # 500
+# print(q.pop())  # 500
+# print(q.pop())  # 400
+# print(q.pop())  # 200
+# print(q.pop())  # 100
+
+
+
+#Implementing queue using dll
+class Node:
+    def __init__(self, value):
+        self.data = value
+        self.prev = None
+        self.next = None
+
+
+class QueueUsingDLL:
+    def __init__(self):
+        self.front = None
+        self.rear = None
+
+    def enqueue(self, x):
+        new_node = Node(x)
+
+        if self.front is None:
+            self.front = new_node
+            self.rear = new_node
+        else:
+            new_node.prev = self.rear
+            self.rear.next = new_node
+            self.rear = new_node
+
+    def dequeue(self):
+        if self.front is None:
+            return "Queue is empty"
+
+        removed = self.front.data
+
+        if self.front.next is None:
+            self.front = None
+            self.rear = None
+        else:
+            self.front = self.front.next
+            self.front.prev = None
+
+        return removed
+
+    def peek(self):
+        if self.front is None:
+            return "Queue is empty"
+        return self.front.data
 
     def is_empty(self):
-            return not self.st1
+        return self.front is None
 
-q=StackQueue()
-q.push(10)
-q.push(20)
-q.push(30)
-print(q.top())
-print(q.pop())
-print(q.pop())
-q.push(7)
-print(q.pop())
 
-q = StackQueue()
+q = QueueUsingDLL()
 
-q.push(100)
-q.push(200)
-q.push(300)
+q.enqueue(10)
+q.enqueue(20)
+q.enqueue(30)
+q.enqueue(40)
 
-print(q.pop())  # 300
+print(q.peek())
+print(q.dequeue())
+print(q.dequeue())
 
-q.push(400)
-q.push(500)
+q.enqueue(50)
 
-print(q.top())  # 500
-print(q.pop())  # 500
-print(q.pop())  # 400
-print(q.pop())  # 200
-print(q.pop())  # 100
+print(q.peek())
+print(q.dequeue())
+print(q.is_empty())
+print(q.dequeue())
+print(q.dequeue())
+print(q.dequeue())

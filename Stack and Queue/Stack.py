@@ -185,7 +185,8 @@
 
 
 
-
+#Implementing Stack using queue
+#Tc= o(1) And SC=o(n)
 class Node:
     def __init__(self, value):
         self.data = value

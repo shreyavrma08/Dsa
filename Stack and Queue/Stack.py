@@ -345,7 +345,7 @@
 
 
 #Optimal
-def isValid(self,s:str) -> bool:
+def isValid(s:str) -> bool:
     stack=[]
     for bracket in s:
         if bracket =="(" or bracket =="{" or bracket =="[":

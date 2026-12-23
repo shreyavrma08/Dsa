@@ -290,53 +290,80 @@
 
 
 
-#check valid parenthesis withou builtin fun(dll)
-#tc=O(n) and Sc=O(n)
-class Node:
-    def __init__(self, value):
-        self.data = value
-        self.prev = None
-        self.next = None
-class Stack:
-    def __init__(self):
-        self.top=None
-    def push(self, x):
-        new_node = Node(x)
-        if self.top is None:
+# #check valid parenthesis withou builtin fun(dll)
+# #tc=O(n) and Sc=O(n)
+# class Node:
+#     def __init__(self, value):
+#         self.data = value
+#         self.prev = None
+#         self.next = None
+# class Stack:
+#     def __init__(self):
+#         self.top=None
+#     def push(self, x):
+#         new_node = Node(x)
+#         if self.top is None:
             
-            self.top=new_node
+#             self.top=new_node
+#         else:
+#             new_node.prev=self.top
+#             self.top.next=new_node
+#             self.top=new_node
+#     def pop(self):
+#         if self.top is None:
+#             return None
+#         removed=self.top.data
+#         if self.top.prev is None:
+#             self.top=None
+#         else:
+#             self.top = self.top.prev
+#             self.top.next=None
+#         return removed
+#     def is_empty(self):
+#         return self.top is None
+# def isValid(s):
+#     stack=Stack()
+#     for ch in s:
+#         if ch == '(' or ch == '{'  or ch == '[':
+#             stack.push(ch)
+#         else:
+#             if stack.is_empty():
+#                 return False
+#             top=stack.pop()
+#             if ch == ')' and top != '(':
+#                 return False
+#             elif ch == '}' and top !='{':
+#                 return False
+#             elif ch == ']' and top !='[':
+#                 return False
+#     return stack.is_empty()
+# print(isValid("()"))
+# print(isValid("(){}[]"))
+# print(isValid("(]"))
+# print(isValid("([)]"))
+# print(isValid("{[]}"))
+
+
+#Optimal
+def isValid(self,s:str) -> bool:
+    stack=[]
+    for bracket in s:
+        if bracket =="(" or bracket =="{" or bracket =="[":
+            stack.append(bracket)
+
         else:
-            new_node.prev=self.top
-            self.top.next=new_node
-            self.top=new_node
-    def pop(self):
-        if self.top is None:
-            return None
-        removed=self.top.data
-        if self.top.prev is None:
-            self.top=None
-        else:
-            self.top = self.top.prev
-            self.top.next=None
-        return removed
-    def is_empty(self):
-        return self.top is None
-def isValid(s):
-    stack=Stack()
-    for ch in s:
-        if ch == '(' or ch == '{'  or ch == '[':
-            stack.push(ch)
-        else:
-            if stack.is_empty():
+            if len(stack) == 0:
                 return False
-            top=stack.pop()
-            if ch == ')' and top != '(':
+            ch=stack.pop()
+            if(
+                (bracket ==")" and ch=="(")
+                or (bracket =="}" and ch=="{") 
+                or (bracket =="]" and ch=="[")
+            ):
+                continue
+            else:
                 return False
-            elif ch == '}' and top !='{':
-                return False
-            elif ch == ']' and top !='[':
-                return False
-    return stack.is_empty()
+    return len(stack)==0
 print(isValid("()"))
 print(isValid("(){}[]"))
 print(isValid("(]"))

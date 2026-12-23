@@ -185,68 +185,160 @@
 
 
 
-#Implementing Stack using queue
-#Tc= o(1) And SC=o(n)
+# #Implementing Stack using queue
+# #Tc= o(1) And SC=o(n)
+# class Node:
+#     def __init__(self, value):
+#         self.data = value
+#         self.prev = None
+#         self.next = None
+
+
+# class StackUsingDLL:
+#     def __init__(self):
+#         self.top = None
+
+#     def push(self, x):
+#         new_node = Node(x)
+
+#         if self.top is None:
+#             self.top = new_node
+#         else:
+#             new_node.prev = self.top
+#             self.top.next = new_node
+#             self.top = new_node
+
+#     def pop(self):
+#         if self.top is None:
+#             return "Stack is empty"
+
+#         popped = self.top.data
+
+#         if self.top.prev is None:
+#             self.top = None
+#         else:
+#             self.top = self.top.prev
+#             self.top.next = None
+
+#         return popped
+
+#     def peek(self):
+#         if self.top is None:
+#             return "Stack is empty"
+#         return self.top.data
+
+#     def is_empty(self):
+#         return self.top is None
+
+
+# stk = StackUsingDLL()
+
+# stk.push(100)
+# stk.push(200)
+# stk.push(300)
+# stk.push(400)
+
+# print(stk.peek())
+# print(stk.pop())
+# print(stk.pop())
+# print(stk.peek())
+
+# stk.push(5)
+
+# print(stk.peek())
+# print(stk.pop())
+# print(stk.pop())
+# print(stk.pop())
+# print(stk.pop())
+
+
+
+# #check valid parenthesis using stack(builtin)
+# #tc=O(n) and sc=O(n)
+
+# def isValid(s):
+#     stack = []
+
+#     for ch in s:
+
+#         if ch in "({[":
+#             stack.append(ch)
+
+#         else:
+#             if not stack:
+#                 return False
+
+#             top = stack.pop()
+
+#             if ch == ')' and top != '(':
+#                 return False
+
+#             elif ch == '}' and top != '{':
+#                 return False
+
+#             elif ch == ']' and top != '[':
+#                 return False
+
+#     return len(stack) == 0
+
+
+# print(isValid("()"))
+# print(isValid("()[]{}"))
+# print(isValid("(]"))
+# print(isValid("([)]"))
+# print(isValid("{[]}"))
+
+
+
+#check valid parenthesis withou builtin fun(dll)
+#tc=O(n) and Sc=O(n)
 class Node:
     def __init__(self, value):
         self.data = value
         self.prev = None
         self.next = None
-
-
-class StackUsingDLL:
+class Stack:
     def __init__(self):
-        self.top = None
-
+        self.top=None
     def push(self, x):
         new_node = Node(x)
-
         if self.top is None:
-            self.top = new_node
+            
+            self.top=new_node
         else:
-            new_node.prev = self.top
-            self.top.next = new_node
-            self.top = new_node
-
+            new_node.prev=self.top
+            self.top.next=new_node
+            self.top=new_node
     def pop(self):
         if self.top is None:
-            return "Stack is empty"
-
-        popped = self.top.data
-
+            return None
+        removed=self.top.data
         if self.top.prev is None:
-            self.top = None
+            self.top=None
         else:
             self.top = self.top.prev
-            self.top.next = None
-
-        return popped
-
-    def peek(self):
-        if self.top is None:
-            return "Stack is empty"
-        return self.top.data
-
+            self.top.next=None
+        return removed
     def is_empty(self):
         return self.top is None
-
-
-stk = StackUsingDLL()
-
-stk.push(100)
-stk.push(200)
-stk.push(300)
-stk.push(400)
-
-print(stk.peek())
-print(stk.pop())
-print(stk.pop())
-print(stk.peek())
-
-stk.push(5)
-
-print(stk.peek())
-print(stk.pop())
-print(stk.pop())
-print(stk.pop())
-print(stk.pop())
+def isValid(s):
+    stack=Stack()
+    for ch in s:
+        if ch == '(' or ch == '{'  or ch == '[':
+            stack.push(ch)
+        else:
+            if stack.is_empty():
+                return False
+            top=stack.pop()
+            if ch == ')' and top != '(':
+                return False
+            elif ch == '}' and top !='{':
+                return False
+            elif ch == ']' and top !='[':
+                return False
+    return stack.is_empty()
+print(isValid("()"))
+print(isValid("(){}[]"))
+print(isValid("(]"))
+print(isValid("([)]"))
+print(isValid("{[]}"))
